@@ -1,0 +1,7 @@
+{
+  "name": "holiday",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
