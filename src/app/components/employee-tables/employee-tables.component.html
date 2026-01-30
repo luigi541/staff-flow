@@ -1,0 +1,40 @@
+<ion-grid class="p-6">
+  <ion-row
+    class="border-b bg-gray-50 border-gray-200 text-xs font-medium text-gray-500 uppercase tracking-wider"
+  >
+    <ion-col>Name</ion-col>
+    <ion-col class="hidden sm:block">E-mail</ion-col>
+    <ion-col>Department</ion-col>
+    <ion-col>vacation days</ion-col>
+    <ion-col>Actions</ion-col>
+  </ion-row>
+  @for (employee of employees(); track $index) {
+    <ion-row
+      (click)="openModal(employee)"
+      class="hover:cursor-pointer border-b text-sm text-gray-600 hover:bg-gray-50"
+    >
+      <ion-col id="open-modal" class="capitalize truncate">{{
+        employee.name
+      }}</ion-col>
+      <ion-col class="hidden sm:block truncate">{{ employee.email }}</ion-col>
+      <ion-col class="truncate">{{ employee.department }}</ion-col>
+      <ion-col class="truncate">{{ employee.vacationRemaning }}</ion-col>
+      <ion-col>Actions</ion-col>
+    </ion-row>
+  }
+</ion-grid>
+<ion-modal
+  [isOpen]="isModalOpen()"
+  [initialBreakpoint]="0.75"
+  [breakpoints]="[0, 0.5, 0.75, 1]"
+  handleBehavior="cycle"
+  (didDismiss)="isModalOpen.set(false)"
+>
+  <ng-template>
+    <ion-content>
+      <app-employee-profile
+        [employee]="selectedEmployee()!"
+      ></app-employee-profile>
+    </ion-content>
+  </ng-template>
+</ion-modal>

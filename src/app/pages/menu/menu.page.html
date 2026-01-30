@@ -1,0 +1,34 @@
+<ion-split-pane contentId="menu-content" when="xl">
+  <ion-menu contentId="menu-content" class="lg:w-[2px]">
+    <div class="pt-20"></div>
+    <ion-content>
+      <ion-list
+        class="!bg-transparent !m-2 border-b flex flex-col gap-3 border-white/20 min-h-[50%]"
+      >
+        <ion-menu-toggle autoHide="false">
+          <app-sidebar-buttons
+            label="Home"
+            icon="home-outline"
+            route="home"
+          ></app-sidebar-buttons>
+        </ion-menu-toggle>
+        <ion-menu-toggle autoHide="false">
+          <app-sidebar-buttons
+            label="Vacation Requests"
+            icon="home-outline"
+            route="requests"
+          ></app-sidebar-buttons>
+        </ion-menu-toggle>
+        <ion-menu-toggle autoHide="false">
+          <app-sidebar-buttons
+            label="Employees"
+            icon="home-outline"
+            route="employees"
+          ></app-sidebar-buttons>
+        </ion-menu-toggle>
+      </ion-list>
+    </ion-content>
+    <app-sidebar-footer></app-sidebar-footer>
+  </ion-menu>
+  <ion-router-outlet id="menu-content"></ion-router-outlet>
+</ion-split-pane>

@@ -1,0 +1,33 @@
+<div class="ion-page" id="employees">
+  <ion-header>
+    <ion-toolbar>
+      <ion-button slot="start" fill="clear" color="light">
+        <ion-menu-button color="medium"></ion-menu-button>
+      </ion-button>
+      <ion-title>Header Toolbar</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <div class="max-w-screen-2xl h-full py-12">
+      <ion-toolbar>
+        <div class="w-full pl-2 sm:pl-12">
+          <ion-input
+            slot="start"
+            placeholder="Enter employee name"
+            fill="outline"
+            shape="round"
+            clearInput="true"
+            [(ngModel)]="searchInput"
+            (ngModelChange)="fieldChanged($event)"
+          ></ion-input>
+        </div>
+
+        <ion-button class="normal-case p-6 text-xs sm:text-lg" slot="end"
+          ><span class="pr-2 text-xs sm:text-lg">+</span> Add
+          Employee</ion-button
+        >
+      </ion-toolbar>
+      <app-employee-tables [employees]="employees()"></app-employee-tables>
+    </div>
+  </ion-content>
+</div>
