@@ -1,0 +1,9 @@
+<ion-item lines="none" class="--background-transparent mt-4 mb-2">
+  <ion-avatar slot="start" class="w-12 h-12 border-2 border-primary/20 p-0.5">
+    <img alt="User Avatar" [src]="user.avatar" class="rounded-full" />
+  </ion-avatar>
+  <ion-label class="ml-2">
+    <h2 class="font-bold text-lg text-white tracking-tight">{{ user.name }}</h2>
+    <p class="text-xs opacity-70">{{ user.position }}</p>
+  </ion-label>
+</ion-item>

@@ -1,0 +1,113 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Employee File</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (employee(); as emp) {
+  <div class="flex items-center space-x-4 mb-8">
+    <img [src]="emp.avatar" class="w-20 h-20 rounded-2xl shadow-md" />
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">{{ emp.name }}</h1>
+      <p class="text-gray-500">{{ emp.position }}</p>
+    </div>
+  </div>
+
+  <section>
+    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-3">
+      Vacation Days
+    </h3>
+    <ion-grid class="ion-no-padding mb-6">
+      <ion-row>
+        <ion-col class="pr-2">
+          <div class="bg-blue-50 p-4 rounded-2xl">
+            <p class="text-xs text-blue-600 font-bold uppercase">Remaining</p>
+            <h2 class="text-xl font-bold text-blue-900">
+              {{ emp.vacationRemaning }} Days
+            </h2>
+          </div>
+        </ion-col>
+        <ion-col class="pl-2">
+          <div class="bg-purple-50 p-4 rounded-2xl">
+            <p class="text-xs text-purple-600 font-bold uppercase">
+              Yearly Total
+            </p>
+            <h2 class="text-xl font-bold text-purple-900">
+              {{ emp.totalVacationPerYear || 22 }} Days
+            </h2>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
+  <div class="space-y-6">
+    <section>
+      <h3
+        class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-3"
+      >
+        Employment Details
+      </h3>
+      <div class="bg-gray-50 rounded-2xl p-2">
+        <ion-item lines="full" class="[--background:transparent]">
+          <ion-icon slot="start" name="calendar-outline"></ion-icon>
+          <ion-label>
+            <p>Date of Admission</p>
+            <h3 class="font-medium">
+              {{ emp.dateofAdmission | date:'longDate' }}
+            </h3>
+          </ion-label>
+        </ion-item>
+        <ion-item lines="none" class="[--background:transparent]">
+          <ion-icon slot="start" name="time-outline"></ion-icon>
+          <ion-label>
+            <p>Seniority</p>
+            <h3 class="font-medium">
+              {{getSeniorityYears(employee()?.dateofAdmission)}} Years
+            </h3>
+          </ion-label>
+        </ion-item>
+      </div>
+    </section>
+
+    <section>
+      <h3
+        class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-3"
+      >
+        Personal Information
+      </h3>
+      <div class="bg-gray-50 rounded-2xl p-2">
+        <ion-item lines="full" class="[--background:transparent]">
+          <ion-icon slot="start" name="people-circle"></ion-icon>
+          <ion-label>
+            <p>Birthday</p>
+            <h3 class="font-medium">
+              {{ emp.dateOfBirth | date:'MMMM d, y' }}
+            </h3>
+          </ion-label>
+        </ion-item>
+        <ion-item lines="none" class="[--background:transparent]">
+          <ion-icon slot="start" name="location-outline"></ion-icon>
+          <ion-label>
+            <p>Address</p>
+            <h3 class="font-medium text-wrap">
+              {{ emp.address || 'No address on file' }}
+            </h3>
+          </ion-label>
+        </ion-item>
+      </div>
+    </section>
+    <section class="pt-8">
+      <app-request-history [employeeId]="employee()!.id"></app-request-history>
+    </section>
+  </div>
+  } @else {
+  <div class="flex flex-col items-center justify-center h-full">
+    <p class="text-gray-400">Employee record not found.</p>
+  </div>
+  }
+</ion-content>

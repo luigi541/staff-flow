@@ -3,7 +3,6 @@ import {
   IonToolbar,
   IonButton,
   IonIcon,
-  IonLabel,
   IonFooter,
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
@@ -15,10 +14,8 @@ import { exitOutline } from 'ionicons/icons';
   styleUrls: ['./sidebar-footer.component.scss'],
   imports: [IonFooter, IonButton, IonIcon, IonToolbar],
 })
-export class SidebarFooterComponent implements OnInit {
+export class SidebarFooterComponent {
   constructor() {
     addIcons({ exitOutline });
   }
-
-  ngOnInit() {}
 }

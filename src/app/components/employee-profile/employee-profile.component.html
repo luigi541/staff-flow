@@ -1,5 +1,5 @@
 <ion-content class="ion-padding">
-  <div class="flex flex-col items-center pb-6 border-b border-gray-100">
+  <div class="flex  items-center justify-center pb-6 border-b border-gray-100">
     <div class="relative">
       <ion-avatar class="w-24 h-24 border-4 border-white shadow-lg">
         <img [src]="employee().avatar" [alt]="employee().name" />
@@ -9,6 +9,7 @@
       ></div>
     </div>
 
+    <div class="ml-4">
     <ion-text color="dark">
       <h1 class="mt-4 mb-0 text-2xl font-bold tracking-tight">
         {{ employee().name }}
@@ -18,7 +19,7 @@
 
     <ion-badge [color]="vacationColor()" class="mt-2 px-3 py-1 rounded-full">
       {{ employee().vacationRemaning }} Days Vacation Left
-    </ion-badge>
+    </ion-badge></div>
   </div>
 
   <ion-list lines="none" class="mt-4 bg-transparent">
@@ -73,7 +74,15 @@
     <button
       class="w-full py-3 bg-gray-900 text-white rounded-xl font-semibold shadow-md active:scale-95 transition-transform"
     >
-      Send Message
+    <a class="w-full block" href="mailto:{{employee().email}}">  Send Message</a>
+    
     </button>
   </div>
+  <div class="mt-2 px-4">
+  <button 
+    (click)="goToFullDetails()"
+    class="w-full py-3 bg-white !border-2 border-solid !border-gray-200 text-gray-900 rounded-xl font-semibold active:scale-95 transition-transform">
+    Show Full Details
+  </button>
+</div>
 </ion-content>

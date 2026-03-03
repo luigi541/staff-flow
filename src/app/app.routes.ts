@@ -25,16 +25,28 @@ export const routes: Routes = [
       },
       {
         path: 'employees',
-        loadComponent: () =>
-          import('./pages/employees/employees.page').then(
-            (m) => m.EmployeesPage,
-          ),
+        children: [
+          {
+            path: '',
+            loadComponent: () =>
+              import('./pages/employees/employees.page').then(
+                (m) => m.EmployeesPage,
+              ),
+          },
+           {
+            path: 'add-employee',
+             loadComponent: () => import('./pages/add-employee/add-employee.page').then( m => m.AddEmployeePage)
+          },
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./pages/employee-details/employee-details.page').then(
+                (m) => m.EmployeeDetailsPage,
+              ),
+          },
+         
+        ],
       },
     ],
-  },
-  {
-    path: 'employees',
-    loadComponent: () =>
-      import('./pages/employees/employees.page').then((m) => m.EmployeesPage),
-  },
+  },  
 ];

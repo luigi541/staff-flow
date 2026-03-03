@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -6,9 +6,12 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonButton,
   IonMenuButton,
+  IonButtons,
 } from '@ionic/angular/standalone';
+import { Employees } from 'src/app/services/employees.service';
+import { RequestHistoryComponent } from 'src/app/components/request-history/request-history.component';
+import { NewVacationRequestComponent } from 'src/app/components/new-vacation-request/new-vacation-request.component';
 
 @Component({
   selector: 'app-my-requests',
@@ -16,7 +19,7 @@ import {
   styleUrls: ['./my-requests.page.scss'],
   standalone: true,
   imports: [
-    IonButton,
+    IonButtons,
     IonContent,
     IonHeader,
     IonTitle,
@@ -24,10 +27,19 @@ import {
     CommonModule,
     FormsModule,
     IonMenuButton,
+    RequestHistoryComponent,
+    NewVacationRequestComponent,
   ],
 })
-export class MyRequestsPage implements OnInit {
-  constructor() {}
+export class MyRequestsPage {
+  employeeId = 1; // In a real app, you'd get this from the route or auth service
+  empId = signal(this.employeeId);
 
-  ngOnInit() {}
+  constructor(private employeeService: Employees) {
+    this.employeeService.setSearchName('');
+  }
+
+  employee = computed(() =>
+    this.employeeService.filteredByName().find((e) => e.id === this.employeeId),
+  );
 }

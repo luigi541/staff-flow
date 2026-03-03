@@ -1,0 +1,50 @@
+<div
+  class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 min-h-[500px]"
+>
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-gray-900">Request History</h2>
+    <span class="text-xs font-medium text-gray-400 uppercase tracking-widest">
+      {{ history().length }} Total Requests
+    </span>
+  </div>
+
+  <div class="space-y-4">
+    @for (req of history(); track req.id) {
+      <div
+        class="flex items-center justify-between p-4 rounded-2xl border border-gray-50 bg-gray-50/50 hover:bg-gray-50 transition-colors"
+      >
+        <div class="flex items-center space-x-4">
+          <div
+            class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm"
+          >
+            <ion-icon
+              name="calendar-number-sharp"
+              class="text-gray-600"
+            ></ion-icon>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-gray-900">
+              {{ req.startDate | date: "MMM d" }} -
+              {{ req.endDate | date: "MMM d, y" }}
+            </h4>
+            <p class="text-xs text-gray-500">
+              {{ req.totalDays }} business days • {{ req.type }}
+            </p>
+          </div>
+        </div>
+
+        <ion-badge
+          [color]="getStatusColor(req.status)"
+          class="rounded-lg px-3 py-1 text-[10px] uppercase font-bold tracking-tighter"
+        >
+          {{ req.status }}
+        </ion-badge>
+      </div>
+    } @empty {
+      <div class="flex flex-col items-center justify-center py-20 opacity-40">
+        <ion-icon name="archive-outline" class="text-6xl mb-2"></ion-icon>
+        <p>No previous requests found</p>
+      </div>
+    }
+  </div>
+</div>

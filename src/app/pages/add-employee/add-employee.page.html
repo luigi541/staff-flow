@@ -1,0 +1,204 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Employee</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding bg-white">
+  <form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+    <div class="max-w-xl mx-auto space-y-8">
+      <div class="flex flex-col items-center space-y-2">
+        <div
+          class="w-24 h-24 bg-gray-50 rounded-3xl flex items-center justify-center border-2 border-dashed border-gray-300 relative overflow-hidden"
+        >
+          @if (employeeForm.get('avatar')?.value) {
+          <img
+            [src]="employeeForm.get('avatar')?.value"
+            class="object-cover w-full h-full"
+          />
+          } @else {
+          <span
+            class="text-gray-400 text-[10px] uppercase font-bold text-center px-2"
+            >No Avatar</span
+          >
+          }
+        </div>
+        <p class="text-xs text-gray-400 font-medium">
+          Avatar will be generated automatically
+        </p>
+      </div>
+
+      <section>
+        <div class="flex items-center space-x-2 mb-4 px-2">
+          <div class="w-1 h-4 bg-gray-900 rounded-full"></div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">
+            Professional Details
+          </h3>
+        </div>
+
+        <div
+          class="grid grid-cols-1 gap-4 bg-gray-50 p-4 rounded-3xl border border-gray-100"
+        >
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white mb-2"
+          >
+            <ion-input
+              label="Full Name"
+              inputmode="text"
+              labelPlacement="stacked"
+              formControlName="name"
+              placeholder="e.g. Maria Silva"
+            ></ion-input>
+          </ion-item>
+
+          <div class="grid grid-cols-2 gap-2">
+            <ion-item
+              lines="none"
+              class="rounded-2xl border border-gray-200 bg-white"
+            >
+              <ion-input
+                label="Position"
+                labelPlacement="stacked"
+                formControlName="position"
+                placeholder="e.g. Designer"
+              ></ion-input>
+            </ion-item>
+
+            <ion-item
+              lines="none"
+              class="rounded-2xl border border-gray-200 bg-white"
+            >
+              <ion-select
+                label="Department"
+                labelPlacement="stacked"
+                formControlName="department"
+                interface="popover"
+              >
+                <ion-select-option value="IT">IT</ion-select-option>
+                <ion-select-option value="Creative">Creative</ion-select-option>
+                <ion-select-option value="HR">HR</ion-select-option>
+                <ion-select-option value="Management"
+                  >Management</ion-select-option
+                >
+              </ion-select>
+            </ion-item>
+          </div>
+
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Admission Date"
+              type="date"
+              labelPlacement="stacked"
+              formControlName="dateofAdmission"
+            ></ion-input>
+          </ion-item>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center space-x-2 mb-4 px-2">
+          <div class="w-1 h-4 bg-gray-900 rounded-full"></div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">
+            Personal & Contact
+          </h3>
+        </div>
+
+        <div
+          class="grid grid-cols-1 gap-4 bg-gray-50 p-4 rounded-3xl border border-gray-100"
+        >
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Work Email"
+              type="email"
+              labelPlacement="stacked"
+              formControlName="email"
+              placeholder="name@company.com"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Date of Birth"
+              type="date"
+              labelPlacement="stacked"
+              formControlName="dateOfBirth"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Home Address"
+              labelPlacement="stacked"
+              formControlName="address"
+              placeholder="Street, Number, City"
+            ></ion-input>
+          </ion-item>
+        </div>
+      </section>
+
+      <section>
+        <div class="flex items-center space-x-2 mb-4 px-2">
+          <div class="w-1 h-4 bg-gray-900 rounded-full"></div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500">
+            Vacation Management
+          </h3>
+        </div>
+
+        <div
+          class="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-3xl border border-gray-100"
+        >
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Annual Total"
+              type="number"
+              labelPlacement="stacked"
+              formControlName="totalVacationPerYear"
+              placeholder="e.g. 22"
+            ></ion-input>
+          </ion-item>
+          <ion-item
+            lines="none"
+            class="rounded-2xl border border-gray-200 bg-white"
+          >
+            <ion-input
+              label="Remaining"
+              type="number"
+              labelPlacement="stacked"
+              formControlName="vacationRemaning"
+              placeholder="e.g. 15"
+            ></ion-input>
+          </ion-item>
+        </div>
+      </section>
+
+      <div class="pt-4 pb-10">
+        <button
+          type="submit"
+          [disabled]="!employeeForm.valid"
+          class="w-full py-5 bg-gray-900 text-white rounded-[2rem] font-bold shadow-xl active:scale-95 transition-all disabled:bg-gray-200 disabled:text-gray-400"
+        >
+          Finish Registration
+        </button>
+      </div>
+    </div>
+  </form>
+</ion-content>

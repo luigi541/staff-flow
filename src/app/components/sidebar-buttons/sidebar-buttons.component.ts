@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IonIcon } from '@ionic/angular/standalone';
 import { input } from '@angular/core';
@@ -9,11 +9,8 @@ import { input } from '@angular/core';
   styleUrls: ['./sidebar-buttons.component.scss'],
   imports: [IonIcon, RouterLink],
 })
-export class SidebarButtonsComponent implements OnInit {
+export class SidebarButtonsComponent {
   label = input<string>('');
   icon = input<string>('');
   route = input<string>('');
-  constructor() {}
-
-  ngOnInit() {}
 }

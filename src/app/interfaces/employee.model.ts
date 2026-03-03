@@ -6,4 +6,8 @@ export interface Employee {
   email: string;
   avatar: string;
   vacationRemaning: number;
+  dateofAdmission: Date;
+  address: string;
+  totalVacationPerYear: number;
+  dateOfBirth: Date;
 }

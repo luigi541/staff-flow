@@ -1,4 +1,4 @@
-import { Component, input, computed } from '@angular/core';
+import { Component, input, computed, Output, EventEmitter } from '@angular/core';
 import { Employee } from 'src/app/interfaces/employee.model';
 import {
   IonContent,
@@ -8,9 +8,8 @@ import {
   IonLabel,
   IonItem,
   IonList,
-  IonNote,
-  IonBadge,
-} from '@ionic/angular/standalone';
+  
+  IonBadge,  } from '@ionic/angular/standalone';
 import {
   mailOutline,
   briefcaseOutline,
@@ -18,11 +17,12 @@ import {
   calendarOutline,
 } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-employee-profile',
   standalone: true,
-  imports: [
+  imports: [ 
     IonContent,
     IonAvatar,
     IonText,
@@ -37,8 +37,9 @@ import { addIcons } from 'ionicons';
 })
 export class EmployeeProfileComponent {
   employee = input.required<Employee>();
+  @Output() closeModal = new EventEmitter<void>();
 
-  constructor() {
+  constructor(private router: Router) {
     addIcons({
       mailOutline,
       briefcaseOutline,
@@ -53,4 +54,13 @@ export class EmployeeProfileComponent {
     if (days > 5) return 'warning';
     return 'danger';
   });
+
+  goToFullDetails() {
+    this.closeModal.emit();   
+    setTimeout(() => {
+      this.router.navigate(['/menu/employees/', this.employee().id]);
+    }, 0);
 }
+
+}
+ 

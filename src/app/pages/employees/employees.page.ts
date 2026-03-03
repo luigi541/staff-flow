@@ -1,4 +1,4 @@
-import { Component, OnInit, Signal } from '@angular/core';
+import { Component, Signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -6,13 +6,14 @@ import {
   IonHeader,
   IonTitle,
   IonToolbar,
-  IonButton,
   IonMenuButton,
   IonInput,
+  IonButtons,
 } from '@ionic/angular/standalone';
-import { Employees } from 'src/app/services/employees';
+import { Employees } from 'src/app/services/employees.service';
 import { Employee } from 'src/app/interfaces/employee.model';
 import { EmployeeTablesComponent } from 'src/app/components/employee-tables/employee-tables.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-employees',
@@ -20,8 +21,8 @@ import { EmployeeTablesComponent } from 'src/app/components/employee-tables/empl
   styleUrls: ['./employees.page.scss'],
   standalone: true,
   imports: [
+    IonButtons,
     IonInput,
-    IonButton,
     IonHeader,
     IonTitle,
     IonToolbar,
@@ -30,6 +31,7 @@ import { EmployeeTablesComponent } from 'src/app/components/employee-tables/empl
     IonMenuButton,
     IonContent,
     EmployeeTablesComponent,
+    RouterLink,
   ],
 })
 export class EmployeesPage {
