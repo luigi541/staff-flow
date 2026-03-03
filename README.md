@@ -1,6 +1,6 @@
 #  Employee & Vacation Manager
 
-A modern, high-performance Employee Management System built with **Ionic 8**, **Angular 18+**, and **Tailwind CSS**. This application features a reactive architecture using **Angular Signals** for state management and a clean, card-based UI.
+A modern, high-performance Employee Management System built with **Ionic 8**, **Angular 20**, and **Tailwind CSS**. This application features a reactive architecture using **Angular Signals** for state management and a clean, card-based UI.
 
 
 
